@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttentionX | Automated Content Repurposing Engine</title>
+    <meta name="description" content="AttentionX uses GenAI and Multimodal models to automatically turn long-form videos into viral vertical shorts.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div> 
+            Attention<span>X</span>
+        </div>
+        <nav>
+            <a href="#" class="nav-link active" data-target="dashboardSection"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="#" class="nav-link" data-target="projectsSection"><i class="fa-solid fa-folder-open"></i> Projects</a>
+            <a href="#" class="nav-link" data-target="integrationsSection"><i class="fa-solid fa-plug"></i> Integrations</a>
+        </nav>
+        <div class="user-profile">
+            <span class="tokens-badge">
+                <i class="fa-solid fa-coins"></i> 
+                <span id="minsCounter">1,250</span> mins
+            </span>
+            <input type="file" id="avatarUpload" accept="image/*" hidden>
+            <img src="https://i.pravatar.cc/150?img=11" alt="User Profile" id="userAvatar" title="Click to change background/avatar">
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="dashboardSection" class="view-section active">
+            <section class="hero-section">
+                <div class="badge">
+                    <span class="badge-icon"><i class="fa-solid fa-sparkles"></i></span>
+                    Powered by Gemini 1.5 Pro & OpenAI Whisper
+                </div>
+                <h1>Repurpose Your Long-Form Content into <span>Viral Gold</span></h1>
+                <p>Upload extended podcasts, lectures, or interviews. Our AI pipeline identifies emotional peaks, smart-crops for vertical platforms, and adds dynamic karaoke-style captions to capture attention.</p>
+            </section>
+
+            <section class="upload-section" id="uploadZone">
+                <div class="upload-glow"></div>
+                <div class="upload-content">
+                    <div class="upload-icon-container">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3>Drag & Drop your video here</h3>
+                    <p>Supports MP4, MOV, or YouTube URLs (up to 4 hours)</p>
+                    <div class="url-input-container">
+                        <i class="fa-brands fa-youtube"></i>
+                        <input type="text" placeholder="Paste a YouTube link..." id="youtubeLink">
+                        <button id="importBtn" class="primary-btn">Import</button>
+                    </div>
+                    <div class="divider"><span>OR</span></div>
+                    <input type="file" id="fileInput" accept="video/*" hidden>
+                    <button class="secondary-btn" id="browseBtn"><i class="fa-solid fa-folder-magnifying-glass"></i> Browse Local Files</button>
+                </div>
+            </section>
+
+            <section class="processing-section hidden" id="processingSection">
+                <div class="processing-header">
+                    <div class="processing-spinner"></div>
+                    <h2>AI is working its magic...</h2>
+                </div>
+                <p class="processing-subtitle">Analyzing your 60-minute session to find the best 60-second hooks.</p>
+                
+                <div class="steps-container">
+                    <div class="step" id="step-1">
+                        <div class="step-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                        <div class="step-info">
+                            <h4>Transcribing Audio</h4>
+                            <p>Whisper AI is generating high-accuracy timestamps.</p>
+                            <div class="progress-bar"><div class="progress" id="progress-1"></div></div>
+                        </div>
+                        <div class="step-status"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+                    </div>
+                    <div class="step" id="step-2">
+                        <div class="step-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div class="step-info">
+                            <h4>Finding Emotional Peaks</h4>
+                            <p>Gemini 1.5 is scanning transcripts for engaging hooks.</p>
+                            <div class="progress-bar"><div class="progress" id="progress-2"></div></div>
+                        </div>
+                        <div class="step-status"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+                    </div>
+                    <div class="step" id="step-3">
+                        <div class="step-icon"><i class="fa-solid fa-crop-simple"></i></div>
+                        <div class="step-info">
+                            <h4>Smart-Cropping to 9:16</h4>
+                            <p>Computer vision is tracking speakers to keep them centered.</p>
+                            <div class="progress-bar"><div class="progress" id="progress-3"></div></div>
+                        </div>
+                        <div class="step-status"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+                    </div>
+                    <div class="step" id="step-4">
+                        <div class="step-icon"><i class="fa-solid fa-closed-captioning"></i></div>
+                        <div class="step-info">
+                            <h4>Generating Captions</h4>
+                            <p>Applying high-contrast, timed karaoke-style overlays.</p>
+                            <div class="progress-bar"><div class="progress" id="progress-4"></div></div>
+                        </div>
+                        <div class="step-status"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-section hidden" id="resultsSection">
+                <div class="results-header">
+                    <div class="results-title">
+                        <h2><i class="fa-solid fa-fire"></i> Viral Shorts Ready</h2>
+                        <span class="results-count">5 Clips Extracted</span>
+                    </div>
+                    <button class="primary-btn export-btn"><i class="fa-solid fa-download"></i> Export All</button>
+                </div>
+                
+                <div class="shorts-grid" id="shortsGrid">
+                    <!-- Shorts will be injected here via JS -->
+                </div>
+            </section>
+        </div>
+
+        <div id="projectsSection" class="view-section hidden">
+            <section class="placeholder-section">
+                <div class="placeholder-icon"><i class="fa-solid fa-folder-open"></i></div>
+                <h2>Your Projects</h2>
+                <p>All your past processed videos and generated shorts will appear here.</p>
+                <button class="secondary-btn" style="margin-top: 1rem;"><i class="fa-solid fa-plus"></i> New Project</button>
+            </section>
+        </div>
+
+        <div id="integrationsSection" class="view-section hidden">
+            <section class="placeholder-section">
+                <div class="placeholder-icon"><i class="fa-solid fa-plug"></i></div>
+                <h2>Integrations</h2>
+                <div class="integrations-grid">
+                    <div class="integration-card">
+                        <i class="fa-solid fa-brain" style="color: #4facfe; font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h3>Google LLM</h3>
+                        <p>Connect your custom Google AI models for advanced processing.</p>
+                        <button class="primary-btn connect-btn" style="width: 100%; margin-top: 1rem; justify-content: center;">Connect</button>
+                    </div>
+                    <div class="integration-card">
+                        <i class="fa-solid fa-chalkboard-user" style="color: #fbbc04; font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h3>Google Classroom</h3>
+                        <p>Export insights and material directly to your classroom.</p>
+                        <button class="primary-btn connect-btn" style="width: 100%; margin-top: 1rem; justify-content: center;">Connect</button>
+                    </div>
+                    <div class="integration-card">
+                        <i class="fa-brands fa-youtube" style="color: #ff0000; font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h3>YouTube</h3>
+                        <p>Publish generated clips straight to your YouTube channel.</p>
+                        <button class="primary-btn connect-btn" style="width: 100%; margin-top: 1rem; justify-content: center;">Connect</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <template id="shortCardTemplate">
+        <div class="short-card">
+            <div class="video-preview">
+                <div class="video-placeholder">
+                    <i class="fa-solid fa-play"></i>
+                </div>
+                <div class="viral-score">
+                    <i class="fa-solid fa-arrow-trend-up"></i> <span class="score-value">98/100</span>
+                </div>
+                <div class="duration">0:58</div>
+            </div>
+            <div class="short-details">
+                <h3 class="hook-title"></h3>
+                <p class="hook-description"></p>
+                <div class="tags">
+                    <span class="tag">Motivation</span>
+                    <span class="tag">Startup</span>
+                </div>
+                <div class="card-actions">
+                    <button class="action-btn edit-btn"><i class="fa-solid fa-pen"></i> Edit</button>
+                    <button class="action-btn pt-btn"><i class="fa-brands fa-tiktok"></i> Post</button>
+                    <button class="action-btn download-btn"><i class="fa-solid fa-download"></i></button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>
